@@ -1,1 +1,1565 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
+<title>USB Planet Projection Lamp</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:#f5f7ff;
+  color:#171a2b;
+  overflow-x:hidden;
+}
+
+:root{
+  --primary:#315bea;
+  --purple:#743bea;
+  --dark:#080d20;
+  --muted:#70778b;
+  --border:#e4e7f0;
+  --success:#16a66a;
+}
+
+.container{
+  width:100%;
+  max-width:760px;
+  margin:auto;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+  position:relative;
+  min-height:440px;
+  padding:55px 20px 45px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+  overflow:hidden;
+
+  background:
+  radial-gradient(circle at 15% 25%,#4d74ff55,transparent 25%),
+  radial-gradient(circle at 85% 70%,#b14dff55,transparent 28%),
+  linear-gradient(135deg,#050918,#151e4a,#35115d);
+}
+
+.hero-content{
+  position:relative;
+  z-index:5;
+  animation:heroIn 1s ease;
+}
+
+@keyframes heroIn{
+  from{
+    opacity:0;
+    transform:translateY(35px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.hero h1{
+  font-size:34px;
+  line-height:1.2;
+  margin:15px 0;
+}
+
+.hero p{
+  max-width:570px;
+  margin:auto;
+  color:#e1e6ff;
+  line-height:1.8;
+}
+
+.badge{
+  display:inline-block;
+  padding:9px 17px;
+  border-radius:30px;
+  background:#ffffff14;
+  border:1px solid #ffffff30;
+  backdrop-filter:blur(10px);
+  animation:pulseBadge 2s infinite;
+}
+
+@keyframes pulseBadge{
+  0%,100%{
+    transform:scale(1);
+  }
+  50%{
+    transform:scale(1.04);
+  }
+}
+
+/* STARS */
+
+.stars,
+.stars:before,
+.stars:after{
+  position:absolute;
+  content:"";
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+}
+
+.stars{
+  left:12%;
+  top:20%;
+  box-shadow:
+  80px 40px white,
+  170px 120px #ffffffaa,
+  280px 20px white,
+  380px 160px #ffffff88,
+  500px 80px white,
+  600px 210px #ffffff99,
+  650px 20px white,
+  50px 260px #ffffff99;
+  animation:starMove 8s linear infinite;
+}
+
+@keyframes starMove{
+  from{
+    transform:translateY(0);
+  }
+  to{
+    transform:translateY(40px);
+  }
+}
+
+/* ================= CARDS ================= */
+
+.card{
+  margin:16px 12px;
+  padding:21px;
+  background:white;
+  border-radius:24px;
+  box-shadow:0 10px 35px #18266010;
+  animation:fadeUp .8s ease both;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.title{
+  font-size:20px;
+  font-weight:900;
+  margin-bottom:16px;
+}
+
+.subtitle{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+  margin-top:-8px;
+  margin-bottom:17px;
+}
+
+/* ================= IMAGE ================= */
+
+.image-box{
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  background:#0c112b;
+}
+
+.main-image{
+  width:100%;
+  height:420px;
+  display:block;
+  object-fit:cover;
+  cursor:zoom-in;
+  transition:opacity .35s ease,transform .5s ease;
+}
+
+.main-image:hover{
+  transform:scale(1.025);
+}
+
+.image-counter{
+  position:absolute;
+  right:12px;
+  top:12px;
+  padding:7px 12px;
+  border-radius:20px;
+  background:#00000075;
+  color:white;
+  font-size:12px;
+}
+
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:42px;
+  height:42px;
+  border:0;
+  border-radius:50%;
+  background:#ffffffdd;
+  cursor:pointer;
+  font-size:25px;
+  z-index:3;
+  transition:.25s;
+}
+
+.arrow:hover{
+  transform:translateY(-50%) scale(1.1);
+}
+
+.arrow.left{
+  left:12px;
+}
+
+.arrow.right{
+  right:12px;
+}
+
+.thumbs{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:7px;
+  margin-top:10px;
+}
+
+.thumb{
+  width:100%;
+  height:67px;
+  object-fit:cover;
+  border:2px solid transparent;
+  border-radius:11px;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.thumb:hover{
+  transform:translateY(-3px);
+}
+
+.thumb.active{
+  border-color:var(--primary);
+}
+
+/* ================= DESCRIPTION ================= */
+
+.description{
+  color:#5d6477;
+  line-height:1.85;
+  font-size:15px;
+}
+
+.description strong{
+  color:#252a40;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:17px;
+}
+
+.feature{
+  padding:15px 12px;
+  border-radius:17px;
+  background:#f6f8ff;
+  border:1px solid #e8ebf7;
+  transition:.25s;
+}
+
+.feature:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px #315bea15;
+}
+
+.feature-icon{
+  font-size:25px;
+  margin-bottom:7px;
+}
+
+.feature b{
+  display:block;
+  font-size:14px;
+}
+
+.feature span{
+  display:block;
+  color:var(--muted);
+  font-size:12px;
+  margin-top:4px;
+}
+
+/* ================= PACKAGES ================= */
+
+.options{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.option{
+  position:relative;
+  padding:19px 12px;
+  text-align:center;
+  border:2px solid var(--border);
+  border-radius:18px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.option:hover{
+  transform:translateY(-4px);
+}
+
+.option.selected{
+  border-color:var(--primary);
+  background:#eef2ff;
+  box-shadow:0 10px 25px #315bea20;
+}
+
+.option .check{
+  position:absolute;
+  top:8px;
+  right:9px;
+  width:21px;
+  height:21px;
+  border-radius:50%;
+  background:var(--primary);
+  color:white;
+  font-size:12px;
+  line-height:21px;
+  opacity:0;
+}
+
+.option.selected .check{
+  opacity:1;
+}
+
+.option-name{
+  display:block;
+  font-size:17px;
+  font-weight:900;
+}
+
+.option-price{
+  display:block;
+  margin-top:6px;
+  color:var(--primary);
+  font-size:25px;
+  font-weight:900;
+}
+
+/* ================= DELIVERY ================= */
+
+.delivery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.delivery-option{
+  padding:17px 10px;
+  text-align:center;
+  border:2px solid var(--border);
+  border-radius:18px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.delivery-option:hover{
+  transform:translateY(-3px);
+}
+
+.delivery-option.selected{
+  border-color:var(--primary);
+  background:#eef2ff;
+}
+
+.delivery-option b{
+  display:block;
+  margin-bottom:6px;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary{
+  padding:18px;
+  border-radius:19px;
+  background:linear-gradient(135deg,#f2f5ff,#faf8ff);
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  padding:8px 0;
+  color:#666d80;
+}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:10px;
+  padding-top:15px;
+  border-top:1px dashed #cbd0df;
+  font-weight:900;
+}
+
+.total-price{
+  color:var(--primary);
+  font-size:30px;
+  transition:.25s;
+}
+
+/* ================= USE CASE ================= */
+
+.use-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+}
+
+.use{
+  position:relative;
+  overflow:hidden;
+  padding:18px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#f4f6ff,#faf8ff);
+  border:1px solid #e7e9f3;
+  transition:.3s;
+}
+
+.use:hover{
+  transform:translateY(-4px);
+}
+
+.use-icon{
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.use b{
+  display:block;
+  margin-bottom:5px;
+}
+
+.use span{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+/* ================= FORM ================= */
+
+label{
+  display:block;
+  margin:14px 0 7px;
+  font-weight:800;
+  font-size:14px;
+}
+
+input,
+textarea{
+  width:100%;
+  padding:15px;
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  outline:none;
+  background:#fafbff;
+  font-size:15px;
+  transition:.25s;
+}
+
+input:focus,
+textarea:focus{
+  border-color:var(--primary);
+  background:white;
+  box-shadow:0 0 0 4px #315bea10;
+}
+
+textarea{
+  min-height:105px;
+  resize:vertical;
+}
+
+.order-btn{
+  width:100%;
+  margin-top:18px;
+  padding:18px;
+  border:0;
+  border-radius:17px;
+  color:white;
+  background:linear-gradient(135deg,var(--primary),var(--purple));
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 12px 30px #315bea35;
+  animation:orderPulse 2.2s infinite;
+}
+
+@keyframes orderPulse{
+  0%,100%{
+    transform:scale(1);
+  }
+  50%{
+    transform:scale(1.015);
+  }
+}
+
+.order-btn:disabled{
+  opacity:.6;
+  animation:none;
+}
+
+/* ================= SUCCESS ================= */
+
+.success{
+  display:none;
+  text-align:center;
+}
+
+.success-icon{
+  width:75px;
+  height:75px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:auto;
+  border-radius:50%;
+  background:#e7fff3;
+  color:var(--success);
+  font-size:42px;
+  animation:pop .5s ease;
+}
+
+@keyframes pop{
+  0%{
+    transform:scale(.2);
+  }
+  70%{
+    transform:scale(1.15);
+  }
+  100%{
+    transform:scale(1);
+  }
+}
+
+/* ================= LIGHTBOX ================= */
+
+.lightbox{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:#000000e8;
+  padding:15px;
+}
+
+.lightbox img{
+  max-width:95%;
+  max-height:90vh;
+  border-radius:15px;
+}
+
+.lightbox-close{
+  position:absolute;
+  top:15px;
+  right:18px;
+  width:43px;
+  height:43px;
+  border:0;
+  border-radius:50%;
+  background:white;
+  font-size:24px;
+  cursor:pointer;
+}
+
+/* ================= STICKY BUTTON ================= */
+
+.sticky-order{
+  position:fixed;
+  left:50%;
+  bottom:13px;
+  transform:translateX(-50%);
+  width:calc(100% - 25px);
+  max-width:600px;
+  z-index:1000;
+  padding:14px 18px;
+  border:0;
+  border-radius:17px;
+  background:linear-gradient(135deg,#315bea,#743bea);
+  color:white;
+  font-weight:900;
+  font-size:16px;
+  box-shadow:0 10px 35px #101b4d55;
+  cursor:pointer;
+}
+
+/* MOBILE */
+
+@media(max-width:520px){
+
+  .hero{
+    min-height:400px;
+  }
+
+  .hero h1{
+    font-size:27px;
+  }
+
+  .main-image{
+    height:340px;
+  }
+
+  .card{
+    margin:10px;
+    padding:17px;
+  }
+
+  .thumb{
+    height:55px;
+  }
+
+}
+
+@media(max-width:380px){
+
+  .options,
+  .delivery,
+  .feature-grid,
+  .use-grid{
+    grid-template-columns:1fr;
+  }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="stars"></div>
+
+<div class="hero-content">
+
+<div class="badge">
+✨ Special Offer • Limited Stock
+</div>
+
+<h1>
+🪐 USB Planet Projection Lamp
+</h1>
+
+<p>
+একটি ছোট্ট ল্যাম্পেই আপনার ঘরকে তৈরি করুন
+অসাধারণ Galaxy & Planet পরিবেশ।
+Bedroom, Kids Room, Study Room কিংবা Gift—
+সব জায়গাতেই দারুণ মানিয়ে যায়।
+</p>
+
+</div>
+
+</section>
+
+
+<!-- IMAGE -->
+
+<section class="card">
+
+<div class="image-box">
+
+<img
+id="mainImage"
+class="main-image"
+alt="USB Planet Projection Lamp">
+
+<button
+class="arrow left"
+onclick="previousImage()">
+‹
+</button>
+
+<button
+class="arrow right"
+onclick="nextImage()">
+›
+</button>
+
+<div
+id="imageCounter"
+class="image-counter">
+1 / 5
+</div>
+
+</div>
+
+<div
+id="thumbs"
+class="thumbs">
+</div>
+
+</section>
+
+
+<!-- DESCRIPTION -->
+
+<section class="card">
+
+<div class="title">
+✨ প্রোডাক্ট সম্পর্কে
+</div>
+
+<div class="description">
+
+<p>
+<strong>USB Planet Projection Lamp</strong> এমন একটি
+সাজসজ্জার লাইট, যা আপনার ঘরের দেয়াল ও ছাদে
+আকর্ষণীয় Planet, Star ও Galaxy ধরনের আলো
+প্রজেক্ট করে একটি সুন্দর পরিবেশ তৈরি করতে সাহায্য করে।
+</p>
+
+<br>
+
+<p>
+USB-এর মাধ্যমে সহজে ব্যবহার করা যায়। Bedroom,
+Kids Room, Study Room, Gaming Setup বা বিশেষ
+মুহূর্তে ঘরের পরিবেশকে আরও আকর্ষণীয় করার জন্য
+এটি ব্যবহার করতে পারেন।
+</p>
+
+</div>
+
+
+<div class="feature-grid">
+
+<div class="feature">
+<div class="feature-icon">🌌</div>
+<b>Galaxy Effect</b>
+<span>ঘরে তৈরি করুন আকর্ষণীয় আলোর পরিবেশ</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🔌</div>
+<b>USB Powered</b>
+<span>সহজে USB দিয়ে ব্যবহার করুন</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🎁</div>
+<b>Gift Choice</b>
+<span>প্রিয়জনকে উপহার দেওয়ার জন্য সুন্দর</span>
+</div>
+
+<div class="feature">
+<div class="feature-icon">🏠</div>
+<b>Room Decoration</b>
+<span>Bedroom ও অন্যান্য রুম সাজাতে ব্যবহারযোগ্য</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- USE CASE -->
+
+<section class="card">
+
+<div class="title">
+💫 কোথায় ব্যবহার করবেন?
+</div>
+
+<div class="use-grid">
+
+<div class="use">
+<div class="use-icon">🛏️</div>
+<b>Bedroom</b>
+<span>ঘুমানোর আগে সুন্দর একটি পরিবেশ তৈরি করতে।</span>
+</div>
+
+<div class="use">
+<div class="use-icon">🎮</div>
+<b>Gaming Room</b>
+<span>আপনার Gaming Setup-এ আলাদা ambience তৈরি করতে।</span>
+</div>
+
+<div class="use">
+<div class="use-icon">👶</div>
+<b>Kids Room</b>
+<span>বাচ্চাদের রুমে আকর্ষণীয় আলোর পরিবেশ তৈরি করতে।</span>
+</div>
+
+<div class="use">
+<div class="use-icon">🎁</div>
+<b>Gift</b>
+<span>বন্ধু বা প্রিয়জনের জন্য সুন্দর একটি উপহার।</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PACKAGE -->
+
+<section class="card">
+
+<div class="title">
+📦 আপনার প্যাকেজ নির্বাচন করুন
+</div>
+
+<div class="subtitle">
+আপনার প্রয়োজন অনুযায়ী একটি প্যাকেজ নির্বাচন করুন।
+</div>
+
+<div class="options">
+
+
+<div
+id="package6"
+class="option selected"
+onclick="selectPackage(399,'৬ লেন্স','package6')">
+
+<div class="check">✓</div>
+
+<span class="option-name">
+৬ লেন্স
+</span>
+
+<span class="option-price">
+৳৩৯৯
+</span>
+
+</div>
+
+
+<div
+id="package10"
+class="option"
+onclick="selectPackage(499,'১০ লেন্স','package10')">
+
+<div class="check">✓</div>
+
+<span class="option-name">
+১০ লেন্স
+</span>
+
+<span class="option-price">
+৳৪৯৯
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DELIVERY -->
+
+<section class="card">
+
+<div class="title">
+🚚 ডেলিভারি নির্বাচন করুন
+</div>
+
+<div class="delivery">
+
+
+<div
+id="inside"
+class="delivery-option selected"
+onclick="selectDelivery(100,'ঢাকার ভিতরে','inside')">
+
+<b>🏙️ ঢাকার ভিতরে</b>
+
+<span>
+ডেলিভারি ৳১০০
+</span>
+
+</div>
+
+
+<div
+id="outside"
+class="delivery-option"
+onclick="selectDelivery(120,'ঢাকার বাইরে','outside')">
+
+<b>🚚 ঢাকার বাইরে</b>
+
+<span>
+ডেলিভারি ৳১২০
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SUMMARY -->
+
+<section class="card">
+
+<div class="title">
+🧾 আপনার অর্ডারের হিসাব
+</div>
+
+<div class="summary">
+
+<div class="row">
+<span>প্যাকেজ</span>
+<b id="showPackage">৬ লেন্স</b>
+</div>
+
+<div class="row">
+<span>পণ্যের মূল্য</span>
+<b id="showProduct">৳৩৯৯</b>
+</div>
+
+<div class="row">
+<span>ডেলিভারি চার্জ</span>
+<b id="showDelivery">৳১০০</b>
+</div>
+
+<div class="total">
+
+<span>
+সর্বমোট
+</span>
+
+<span
+id="showTotal"
+class="total-price">
+৳৪৯৯
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ORDER -->
+
+<section
+id="orderSection"
+class="card">
+
+<div class="title">
+🛒 অর্ডার করতে তথ্য দিন
+</div>
+
+<div class="subtitle">
+নিচের তথ্যগুলো সঠিকভাবে পূরণ করে অর্ডার কনফার্ম করুন।
+</div>
+
+<form id="orderForm">
+
+<label>
+আপনার নাম *
+</label>
+
+<input
+id="customerName"
+type="text"
+placeholder="আপনার পূর্ণ নাম"
+required>
+
+
+<label>
+মোবাইল নম্বর *
+</label>
+
+<input
+id="customerMobile"
+type="tel"
+placeholder="01XXXXXXXXX"
+required>
+
+
+<label>
+সম্পূর্ণ ঠিকানা *
+</label>
+
+<textarea
+id="customerAddress"
+placeholder="বাসা/হোল্ডিং, রোড, এলাকা, থানা, জেলা"
+required></textarea>
+
+
+<button
+id="orderButton"
+class="order-btn"
+type="submit">
+
+🛍️ অর্ডার কনফার্ম করুন
+
+</button>
+
+</form>
+
+</section>
+
+
+<!-- SUCCESS -->
+
+<section
+id="success"
+class="card success">
+
+<div class="success-icon">
+✓
+</div>
+
+<h2>
+🎉 অর্ডার সফল হয়েছে!
+</h2>
+
+<br>
+
+<p>
+আপনার অর্ডারটি সফলভাবে গ্রহণ করা হয়েছে।
+</p>
+
+<br>
+
+<p>
+অর্ডার নম্বর:
+<strong id="orderId"></strong>
+</p>
+
+</section>
+
+
+</div>
+
+
+<!-- LIGHTBOX -->
+
+<div
+id="lightbox"
+class="lightbox"
+onclick="closeLightbox()">
+
+<button
+class="lightbox-close"
+onclick="closeLightbox()">
+×
+</button>
+
+<img
+id="lightboxImage"
+onclick="event.stopPropagation()">
+
+</div>
+
+
+<!-- STICKY -->
+
+<button
+class="sticky-order"
+onclick="goToOrder()">
+
+🛒 এখনই অর্ডার করুন • ৳৪৯৯ থেকে
+
+</button>
+
+
+<script>
+
+/* ======================================
+   PRODUCT SETTINGS
+   এখান থেকে সহজে পরিবর্তন করবেন
+   ====================================== */
+
+const SETTINGS = {
+
+  packages:{
+
+    six:{
+      name:"৬ লেন্স",
+      price:399,
+      enabled:true
+    },
+
+    ten:{
+      name:"১০ লেন্স",
+      price:499,
+      enabled:true
+    }
+
+  },
+
+  delivery:{
+
+    inside:{
+      name:"ঢাকার ভিতরে",
+      price:100
+    },
+
+    outside:{
+      name:"ঢাকার বাইরে",
+      price:120
+    }
+
+  },
+
+
+  /*
+  =====================================
+  আপনার আসল ৫টি ছবির URL এখানে বসাবেন
+  =====================================
+  */
+
+  images:[
+
+    "https://dummyimage.com/1000x1000/111936/ffffff&text=Product+Image+1",
+
+    "https://dummyimage.com/1000x1000/24155c/ffffff&text=Product+Image+2",
+
+    "https://dummyimage.com/1000x1000/123b75/ffffff&text=Product+Image+3",
+
+    "https://dummyimage.com/1000x1000/351c68/ffffff&text=Product+Image+4",
+
+    "https://dummyimage.com/1000x1000/18244d/ffffff&text=Product+Image+5"
+
+  ]
+
+};
+
+
+/* ====================================== */
+
+let selectedPrice=399;
+let selectedPackage="৬ লেন্স";
+
+let selectedDelivery=100;
+let selectedArea="ঢাকার ভিতরে";
+
+let currentImage=0;
+
+
+/* NUMBER */
+
+function bn(number){
+
+  const e="0123456789";
+  const b="০১২৩৪৫৬৭৮৯";
+
+  return String(number).replace(
+    /[0-9]/g,
+    x=>b[e.indexOf(x)]
+  );
+
+}
+
+
+/* PACKAGE */
+
+function selectPackage(price,name,id){
+
+  selectedPrice=price;
+  selectedPackage=name;
+
+  document
+  .querySelectorAll(".option")
+  .forEach(
+    x=>x.classList.remove("selected")
+  );
+
+  document
+  .getElementById(id)
+  .classList.add("selected");
+
+  updateTotal();
+
+}
+
+
+/* DELIVERY */
+
+function selectDelivery(charge,area,id){
+
+  selectedDelivery=charge;
+  selectedArea=area;
+
+  document
+  .querySelectorAll(".delivery-option")
+  .forEach(
+    x=>x.classList.remove("selected")
+  );
+
+  document
+  .getElementById(id)
+  .classList.add("selected");
+
+  updateTotal();
+
+}
+
+
+/* TOTAL */
+
+function updateTotal(){
+
+  const total=
+    selectedPrice+
+    selectedDelivery;
+
+  document.getElementById(
+    "showPackage"
+  ).innerText=
+    selectedPackage;
+
+  document.getElementById(
+    "showProduct"
+  ).innerText=
+    "৳"+bn(selectedPrice);
+
+  document.getElementById(
+    "showDelivery"
+  ).innerText=
+    "৳"+bn(selectedDelivery);
+
+
+  const totalElement=
+    document.getElementById("showTotal");
+
+  totalElement.style.transform=
+    "scale(1.2)";
+
+  totalElement.innerText=
+    "৳"+bn(total);
+
+  setTimeout(
+    ()=>{
+      totalElement.style.transform=
+        "scale(1)";
+    },
+    220
+  );
+
+}
+
+
+/* IMAGE */
+
+function showImage(index){
+
+  currentImage=index;
+
+  const main=
+    document.getElementById("mainImage");
+
+  main.style.opacity="0";
+
+  setTimeout(
+    ()=>{
+
+      main.src=
+        SETTINGS.images[index];
+
+      main.style.opacity="1";
+
+    },
+    180
+  );
+
+
+  document.getElementById(
+    "imageCounter"
+  ).innerText=
+    (index+1)+" / "+
+    SETTINGS.images.length;
+
+
+  const thumbs=
+    document.getElementById("thumbs");
+
+  thumbs.innerHTML="";
+
+
+  SETTINGS.images.forEach(
+    (url,i)=>{
+
+      const img=
+        document.createElement("img");
+
+      img.src=url;
+
+      img.className=
+        "thumb"+
+        (
+          i===index
+          ?" active"
+          :""
+        );
+
+      img.onclick=
+        ()=>showImage(i);
+
+      thumbs.appendChild(img);
+
+    }
+  );
+
+}
+
+
+function nextImage(){
+
+  currentImage++;
+
+  if(
+    currentImage>=
+    SETTINGS.images.length
+  ){
+    currentImage=0;
+  }
+
+  showImage(currentImage);
+
+}
+
+
+function previousImage(){
+
+  currentImage--;
+
+  if(currentImage<0){
+    currentImage=
+      SETTINGS.images.length-1;
+  }
+
+  showImage(currentImage);
+
+}
+
+
+/* LIGHTBOX */
+
+document
+.getElementById("mainImage")
+.addEventListener(
+"click",
+function(){
+
+  document
+  .getElementById("lightbox")
+  .style.display="flex";
+
+  document
+  .getElementById("lightboxImage")
+  .src=this.src;
+
+});
+
+
+function closeLightbox(){
+
+  document
+  .getElementById("lightbox")
+  .style.display="none";
+
+}
+
+
+/* ORDER SCROLL */
+
+function goToOrder(){
+
+  document
+  .getElementById("orderSection")
+  .scrollIntoView({
+    behavior:"smooth"
+  });
+
+}
+
+
+/* ORDER SUBMIT */
+
+document
+.getElementById("orderForm")
+.addEventListener(
+"submit",
+async function(e){
+
+  e.preventDefault();
+
+
+  const name=
+    document
+    .getElementById("customerName")
+    .value.trim();
+
+  const mobile=
+    document
+    .getElementById("customerMobile")
+    .value.trim();
+
+  const address=
+    document
+    .getElementById("customerAddress")
+    .value.trim();
+
+
+  if(
+    !name||
+    !mobile||
+    !address
+  ){
+
+    alert(
+      "দয়া করে সব তথ্য পূরণ করুন।"
+    );
+
+    return;
+
+  }
+
+
+  const button=
+    document
+    .getElementById("orderButton");
+
+
+  button.disabled=true;
+
+  button.innerText=
+    "⏳ অর্ডার পাঠানো হচ্ছে...";
+
+
+  const orderData={
+
+    name:name,
+
+    mobile:mobile,
+
+    address:address,
+
+    packageName:selectedPackage,
+
+    productPrice:selectedPrice,
+
+    deliveryArea:selectedArea,
+
+    deliveryCharge:selectedDelivery,
+
+    totalPrice:
+      selectedPrice+
+      selectedDelivery
+
+  };
+
+
+  /*
+  আপনার Apps Script URL
+  */
+
+  const scriptURL=
+  "https://script.google.com/macros/s/AKfycbyC-su2P0GVp5_hNCN29LoKqqHf6fcmmKepNEDRTi8qPmEDoOPwNryCjplIZyVFqOPYSA/exec";
+
+
+  try{
+
+    await fetch(
+      scriptURL,
+      {
+        method:"POST",
+        mode:"no-cors",
+        headers:{
+          "Content-Type":
+            "application/x-www-form-urlencoded"
+        },
+        body:
+          new URLSearchParams(orderData)
+      }
+    );
+
+
+    document
+    .getElementById("success")
+    .style.display="block";
+
+
+    document
+    .getElementById("success")
+    .scrollIntoView({
+      behavior:"smooth"
+    });
+
+
+    document
+    .getElementById("orderId")
+    .innerText=
+      "PL-"+Date.now();
+
+
+    button.innerText=
+      "✓ অর্ডার সম্পন্ন";
+
+
+  }catch(error){
+
+    alert(
+      "অর্ডার পাঠাতে সমস্যা হয়েছে।"
+    );
+
+    button.disabled=false;
+
+    button.innerText=
+      "🛍️ অর্ডার কনফার্ম করুন";
+
+  }
+
+});
+
+
+/* START */
+
+showImage(0);
+
+updateTotal();
+
+</script>
+
+</body>
+</html>
